@@ -1,39 +1,62 @@
-# Kingsley Liu
+# Kingsley Liu · Portfolio Studio
 
-[Portfolio](https://kings1ey17.github.io) · [Selected work](https://kings1ey17.github.io/#work) · [Contact](https://kings1ey17.github.io/#connect)
+[个人网站](https://kings1ey17.github.io/) · [打开管理页](https://kings1ey17.github.io/admin/) · [查看部署进度](https://github.com/Kings1ey17/kings1ey17.github.io/actions) · [绑定自己的域名](DOMAIN.md)
 
-I study commerce at UBC and build tools for golfers and PC gamers. This bilingual portfolio brings together Fairway Club, SIDE COMMS, and two studies on convertible bond valuation and media sentiment.
+网站保留中英文切换、点阵「十七」、实物翻面、作品演示和联系名片。KL Studio 与前台共用同一份数据，支持电脑和手机预览。
 
-The homepage draws the characters **十七** in a grid of squares. Moving the pointer or touching the page sends a ripple through the grid. Six objects flip to reveal stories, and the résumé downloads directly. The site respects the system preference for reduced motion.
+## 日常更新
 
-## Development
-
-The site uses HTML, CSS, and JavaScript. No build step is required. To run it locally from the repository root, use
-
-```sh
-python3 -m http.server 3000 --bind 127.0.0.1
-```
-
-Open [localhost](http://127.0.0.1:3000). The publishing source for GitHub Pages is the root of the `main` branch.
-
-| File | Purpose |
+| 想改什么 | 打开哪个板块 |
 | --- | --- |
-| [content.js](content.js) | English and Simplified Chinese project descriptions, experience, object captions and contact information |
-| [app.js](app.js) | Object flips, project previews, language switching and contact card |
-| [halftone.js](halftone.js) | Canvas rendering and pointer interaction |
-| [figures.js](figures.js) | SVG charts and illustrative simulated price paths |
-| [assets/](assets/) | Product demos, object images and the downloadable résumé |
-| [fonts/](fonts/) | Locally hosted fonts with their licenses |
+| 新增项目、更新演示或调整顺序 | [作品管理](https://kings1ey17.github.io/admin/#work) |
+| 增加实习或研究经历、关联项目 | [个人经历](https://kings1ey17.github.io/admin/#experience) |
+| 换物件图片、背面文字或跳转目标 | [首页物件](https://kings1ey17.github.io/admin/#objects) |
+| 更换可公开的 PDF | [简历下载](https://kings1ey17.github.io/admin/#resume) |
+| 修改姓名、城市、问候语和时区 | [个人资料](https://kings1ey17.github.io/admin/#profile) |
+| 修改电话、邮箱、社交链接和勾选条件 | [联系名片](https://kings1ey17.github.io/admin/#contact) |
 
-The contact card is a visual interaction. Everything in this repository is public, including the résumé. If you adapt the code, replace the personal content and media with your own before publishing.
+1. 打开板块，点具体条目或新增按钮。中英文可以一起编辑。替换简历只需选一次 PDF，首页两处下载入口会一起更新。
+2. 点击 **预览**，切换中英文及电脑、手机视图。用 **保存草稿** 保存在当前浏览器。
+3. 点右上角 **发布**，核对所选板块，下载更新包并解压。打开 [GitHub 上传页](https://github.com/Kings1ey17/kings1ey17.github.io/upload/main/data)，将解压出的所有文件一起拖入 `data` 目录。不要上传 ZIP 或外层文件夹。
+4. 确认仓库为 `Kings1ey17/kings1ey17.github.io` 并提交到 `main`。点 **Commit changes** 后查看 [部署进度](https://github.com/Kings1ey17/kings1ey17.github.io/actions)。部署完成后，回管理页刷新或点 **检查是否已上线**。GitHub Pages 可能需要几分钟更新缓存。
 
-## Checks
+也可以把更新包交给有该仓库写入权限的 AI，说明「请先核对线上版本，再把更新包里的文件提交到 Kings1ey17/kings1ey17.github.io 的 data 目录，部署后检查」。建议每次编辑前先刷新，避免多台设备同时修改同一板块。
 
-The test scripts use Python, Playwright and Chromium. They serve local files through an in-memory fixture. Run each script from the repository root.
+<a id="local"></a>
+## 可选的本机直接发布
+
+如果电脑已有 Python 3.10+ 和已登录的 [GitHub CLI](https://cli.github.com/)，可以用同一套界面直接提交，免去上传更新包的步骤。CLI 当前账号需对这一个仓库有写入权限。未使用 CLI 时直接用网页版即可。
+
+1. 下载本仓库的 [kl_studio.py](https://raw.githubusercontent.com/Kings1ey17/kings1ey17.github.io/main/kl_studio.py)，保存在电脑上。只需要这一个文件。
+2. 在文件所在目录打开终端，macOS 或 Linux 运行 `python3 kl_studio.py`，Windows 运行 `py kl_studio.py`。它从指定仓库读取最新网站，并在本机浏览器打开管理页。使用期间保留终端窗口。
+3. 从本机版开始编辑，依次点 **保存草稿 → 发布 → 确认发布**。提交内容限定为该仓库 `main` 分支下的六份 JSON 和所引用的新素材。如果编辑期间分支已更新，GitHub 会拒绝覆盖。请先备份草稿，再重启本机版核对差异。
+4. 确认 [部署成功](https://github.com/Kings1ey17/kings1ey17.github.io/actions) 后，在终端按 Ctrl+C 退出。每次重新启动都会读取最新提交。
+
+本机版只监听 `127.0.0.1:17617`，通过 GitHub CLI 发起提交。GitHub 凭据不会发到网页或第三方编辑服务。不要转发本机启动链接。网页与本机的草稿分开保存。单个素材上限 25 MB，本机版一次提交的更新包上限 32 MB。
+
+## 权限与备份
+
+管理页是公开的静态编辑器。访客只能在自己的浏览器里试改。发布需要仓库写入权限。草稿存放于 IndexedDB，清除浏览器数据、退出隐私窗口或更换域名可能导致草稿丢失。重要修改请下载备份。
+
+提交后的文件和历史记录公开，包含联系电话和简历。隐藏条目只影响前台展示。请勿上传证件、密钥、未公开的论文原件或其他私密素材。可在 [提交记录](https://github.com/Kings1ey17/kings1ey17.github.io/commits/main/) 中对照和恢复旧版。
+
+## 项目结构
+
+- [`.pages.yml`](.pages.yml) 使用 [Pages CMS](https://pagescms.org/) 的配置格式，定义字段、素材类型和中英文列表。KL Studio 根据它生成表单。当前发布路径无须授权托管版 Pages CMS。
+- [`data/`](data/) 存放六个内容文档和新上传的媒体。[content.js](content.js) 读取它们，供正式页面和草稿预览使用。
+- [admin/](admin/) 包含管理界面及在本地加载的 [js-yaml](admin/vendor/js-yaml-LICENSE.txt) 和 [fflate](admin/vendor/fflate-LICENSE.txt)。
+- [app.js](app.js)、[halftone.js](halftone.js) 和 [figures.js](figures.js) 负责前台交互、扩散动效与研究图表。[assets/](assets/) 存放初始素材。
+- GitHub Pages 从 `main` 分支根目录发布。无需构建。普通静态预览可从仓库根目录运行 `python3 -m http.server 3000 --bind 127.0.0.1`。
+
+## 回归测试
+
+安装 Python、Playwright 和 Chromium 后，在根目录运行。测试使用本地文件和模拟提交，不写线上仓库。
 
 ```sh
 python3 tests/layout.py
 python3 tests/interactions.py
 python3 tests/motion.py
 python3 tests/ripple.py
+python3 tests/studio.py
+python3 tests/publisher.py
 ```

@@ -1,0 +1,188 @@
+# The same schema drives the local visual editor and Pages CMS.
+media:
+  - name: images
+    label: 网站素材
+    input: assets
+    output: /assets
+    extensions: [webp, jpg, jpeg, png, avif, gif, pdf, mp4, webm]
+    rename: safe
+  - name: uploads
+    label: 新上传的素材
+    input: data
+    output: /data
+    extensions: [webp, jpg, jpeg, png, avif, gif, pdf, mp4, webm]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+
+components:
+  pair:
+    type: object
+    fields:
+      - {name: en, label: English, type: string, required: true}
+      - {name: zh, label: 中文, type: string, required: true}
+  paragraph:
+    type: object
+    fields:
+      - {name: en, label: English, type: text, required: true}
+      - {name: zh, label: 中文, type: text, required: true}
+  picture:
+    type: image
+    options:
+      extensions: [png, webp, jpg, jpeg, gif, avif]
+  display:
+    label: 在网站显示
+    type: boolean
+    default: true
+  item:
+    type: object
+    fields:
+      - {name: visible, component: display}
+      - {name: name, label: 物件名称, component: pair, required: true}
+      - {name: image, label: 替换图片, component: picture, description: 推荐透明背景。留空时使用原版实物。}
+      - {name: title, label: 背面标题, component: pair, required: true}
+      - {name: note, label: 背面短句, component: paragraph, required: true}
+      - {name: target, type: string, label: 跳转目标, description: '填写作品标识，或 #experience、#work、#connect。留空隐藏按钮。'}
+      - {name: action, label: 按钮文字, component: pair}
+
+content:
+  - name: profile
+    label: 个人资料
+    type: file
+    path: data/profile.json
+    operations: false
+    fields:
+      - {name: first, label: 名, type: string, required: true}
+      - {name: last, label: 姓, type: string, required: true}
+      - {name: greeting, label: 首页问候语, component: pair, required: true}
+      - {name: city, label: 所在城市, component: pair, required: true}
+      - {name: timezone, label: 当地时区, type: string, required: true, description: 例如 America/Vancouver 或 Asia/Shanghai}
+      - {name: fullName, label: 页脚署名, component: pair, required: true}
+
+  - name: work
+    label: 作品管理
+    type: file
+    path: data/work.json
+    operations: false
+    fields:
+      - name: items
+        label: 作品
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible: {collapsed: true, summary: '{index}. {fields.title.en}'}
+        fields:
+          - {name: visible, component: display}
+          - {name: title, label: 作品名称, component: pair, required: true}
+          - name: type
+            label: 类型
+            type: select
+            required: true
+            default: product
+            options:
+              values:
+                - {value: product, label: 产品}
+                - {value: research, label: 研究}
+          - {name: subtitle, label: 一句话介绍, component: pair, required: true}
+          - {name: media, label: 封面, component: picture, description: 原有研究留空时显示交互图表。}
+          - name: video
+            label: 演示视频
+            type: file
+            options: {extensions: [mp4, webm]}
+          - {name: question, label: 要解决的问题, component: pair, required: true}
+          - name: copy
+            label: 详情段落
+            component: paragraph
+            required: true
+            list: {min: 1}
+          - {name: caption, label: 图注, component: pair}
+          - name: gallery
+            label: 截图
+            type: object
+            list: true
+            fields:
+              - {name: name, type: string, label: 图片标签, required: true}
+              - {name: src, label: 截图, component: picture, required: true}
+              - {name: alt, label: 图片描述, component: pair, required: true}
+          - name: links
+            label: 项目链接
+            type: object
+            list: true
+            fields:
+              - {name: name, label: 按钮文字, component: pair, required: true}
+              - {name: url, type: string, label: 网址, required: true, pattern: '^https://[^\s]+$'}
+          - name: id
+            type: string
+            label: 作品标识
+            description: 使用唯一的小写英文、数字和短横线。原有标识关联动效与物件，建议保留。
+            required: true
+            pattern: '^[a-z0-9][a-z0-9-]*$'
+
+  - name: experience
+    label: 个人经历
+    type: file
+    path: data/experience.json
+    operations: false
+    fields:
+      - name: items
+        type: object
+        label: 经历
+        required: true
+        list:
+          min: 1
+          collapsible: {collapsed: true, summary: '{index}. {fields.title.en}'}
+        fields:
+          - {name: visible, component: display}
+          - {name: title, label: 学校、机构或项目, component: pair, required: true}
+          - {name: role, label: 职位或专业, component: pair, required: true}
+          - {name: date, label: 起止时间, component: pair, required: true}
+          - {name: place, label: 地点或类别, component: pair, required: true}
+          - {name: detail, label: 主要贡献, component: paragraph, required: true}
+          - {name: project, label: 关联作品, type: string, description: 填写作品标识。无关联时留空。}
+
+  - name: objects
+    label: 首页物件
+    type: file
+    path: data/objects.json
+    operations: false
+    fields:
+      - {name: photo, label: UBC 拍立得, component: item}
+      - {name: travel, label: 旅行箱, component: item}
+      - {name: calculator, label: 计算器, component: item}
+      - {name: keys, label: 键帽, component: item}
+      - {name: cycling, label: 公路车, component: item}
+      - {name: golf, label: 高尔夫球, component: item}
+
+  - name: resume
+    label: 简历下载
+    type: file
+    path: data/resume.json
+    operations: false
+    fields:
+      - {name: visible, component: display, description: 关闭只隐藏下载入口，不会删除公开仓库中的文件。}
+      - name: file
+        type: file
+        label: 简历 PDF
+        required: true
+        description: 首页的简历夹和下载按钮将同步更新。请只上传可公开版本。
+        options:
+          extensions: [pdf]
+
+  - name: contact
+    label: 联系名片
+    type: file
+    path: data/contact.json
+    operations: false
+    fields:
+      - {name: email, type: string, label: 邮箱, required: true, pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'}
+      - {name: phone, type: string, label: 电话, description: 清空可隐藏名片电话，另请核对简历。}
+      - {name: LinkedIn, type: string, label: LinkedIn, pattern: '^https://[^\s]+$'}
+      - {name: GitHub, type: string, label: GitHub, pattern: '^https://[^\s]+$'}
+      - name: conditions
+        label: 翻面勾选项
+        component: pair
+        required: true
+        list: {min: 1, max: 6}

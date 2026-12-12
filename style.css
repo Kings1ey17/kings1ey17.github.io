@@ -240,7 +240,6 @@ legend {margin:30px 0 14px;color:#505050;font-size:1.125rem;letter-spacing:-.03e
 .turn-card,#copy,.contact-list a {display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .turn-card,#copy {font-size:.875rem;color:#e4e4e4}
 .card-face :focus-visible {outline-color:white;outline-offset:2px}
-[hidden] {display:none!important}
 .signature {font:400 clamp(2.2rem,3.65vw,3.4rem)/1 var(--display);letter-spacing:-.025em}
 .contact-list {font-size:clamp(.9375rem,1.25vw,1.125rem);letter-spacing:-.02em}
 .contact-list>div {display:flex;justify-content:space-between;align-items:center;min-height:50px;border-top:1px solid #ffffff36}
@@ -408,3 +407,11 @@ html[lang="zh-Hans"] :is(.hint span,.hello) {font-size:1.125rem;line-height:1.4;
   *,*::before,*::after {animation:none!important;transition:none!important}
   .resume-link:hover .cutout,.front:hover .cutout,.front:active .cutout,.project:hover :is(.screen,.cover svg) {transform:none}
 }
+
+[hidden] {display:none!important}
+.type-cover {font:400 clamp(2.25rem,4.5vw,5rem)/1 var(--display);text-align:center;padding:6%;transition:transform .42s var(--ease);overflow-wrap:anywhere}
+.custom-project.previewing :is(.screen,.type-cover) {transform:translateY(-2%) scale(1.05)}
+.load-error {position:fixed;z-index:50;bottom:15px;left:50%;transform:translateX(-50%);background:#171717;color:white;border-radius:12px;padding:16px;font-size:14px;text-align:center}
+.load-error button {text-decoration:underline;margin-left:8px}
+.reverse {max-height:min(320px,40svh);overflow-y:auto;overflow-wrap:anywhere}
+.caption strong,summary strong,.details-text,.contact-list {overflow-wrap:anywhere}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; script-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+  <title>KL Studio · 个人网站管理</title>
+  <link rel="icon" href="../assets/kl.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="../content.js?v=studio1" defer></script>
+  <script src="../figures.js" defer></script>
+  <script src="vendor/yaml.js" defer></script>
+  <script src="vendor/fflate.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <aside>
+    <a href="#overview" class="brand"><img src="../assets/kl.svg" width="47" alt="KL"><em>Studio</em></a>
+    <nav aria-label="管理板块" id="nav"></nav>
+    <div class="foot">
+      <a data-icon="history" href="https://github.com/Kings1ey17/kings1ey17.github.io/commits/main/" rel="noopener" target="_blank">版本记录</a>
+      <button data-icon="help" data-do="help">使用指南</button>
+      <a class="identity" href="../" target="_blank" rel="noopener"><b>KL</b><span>Kingsley Liu<small>个人网站 ↗</small></span></a>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <a class="mobile" href="#overview"><img src="../assets/kl.svg" width="34" alt="KL"></a>
+      <div class="crumb"><a href="#overview">个人网站</a><i>/</i><span id="section">概览</span></div>
+      <div class="controls">
+        <span id="save" role="status">正在载入</span>
+        <button class="pill" data-icon="eye" data-do="preview">预览</button>
+        <button class="pill black" data-icon="send" data-do="publish">发布</button>
+      </div>
+    </header>
+    <div id="main" tabindex="-1"><p>正在读取个人网站…</p></div>
+  </main>
+  <dialog id="editor" aria-labelledby="sheet-title"></dialog>
+  <dialog id="preview" aria-label="草稿预览"></dialog>
+  <dialog id="info" aria-labelledby="info-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Regression checks for the portable, double-clickable release. No server required."""
+"""Regression checks for the GitHub Pages release. No server required."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
@@ -20,6 +20,7 @@ def load_fixture(page):
             route.abort()
     page.route('**/*', asset)
     page.goto('https://portfolio.test/index.html')
+    page.wait_for_selector('body[data-ready]',timeout=4000)
 if __name__=='__main__':
     with sync_playwright() as runner:
         browser = runner.chromium.launch(executable_path=shutil.which('chromium'))

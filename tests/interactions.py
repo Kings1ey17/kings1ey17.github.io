@@ -100,6 +100,7 @@ with sync_playwright() as pw:
         assert find('.card-back').evaluate("el=>el.inert")
         assert find('#progress').inner_text()=='3 / 4'
         page.reload()
+        page.wait_for_selector("body[data-ready]")
         assert page.evaluate('document.documentElement.lang').startswith('zh' if lang=='en' else 'en')
         assert not errors, errors
         print(w,lang,"passed")

@@ -1,13 +1,18 @@
-(() => {
+(async () => {
   'use strict';
   const $ = (selector, parent = document) => parent.querySelector(selector);
   const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
-  const data = window.portfolio;
+  const preview = parent !== window && new URLSearchParams(location.search).has('studio')
+    && document.referrer.startsWith(location.origin+'/admin/');
+  const draft = preview ? parent.getStudioDraft?.() : null;
+  const data = KL.model(draft?.docs || await KL.load(),draft?.blobs);
+  window.portfolio = data;
   const dialog = $('#case');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let lang = 'en', filter = 'all', copyTimer, revealed = false;
   const checks = new Set();
   try { if (localStorage.getItem('kl.locale') === 'zh') lang = 'zh'; } catch {}
+  if(draft) lang=draft.lang;
   const t = pair => pair[lang === 'en' ? 0 : 1];
   const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"','&quot;');
   const local = pair => esc(t(pair));
@@ -70,6 +75,12 @@
         </div>
       </div>`;
     }).join('');
+    for(const item of data.objects) {
+      if(!item.image) continue;
+      const face=$('.'+item.id+' .cutout');
+      face.style.background='center / contain no-repeat url('+JSON.stringify(item.image)+')';
+    }
+    $('.hint').hidden=!$('.object.photo');
   }
 
   // The front and back stay in the same place. Only the visible side can receive focus.
@@ -127,7 +138,9 @@
         const marker = p.id==='comms' ? `<span class="pin-target"><span>${t(['Window · VIP','VIP · 中路窗口'])}</span></span>` : '';
         visual = `<span class="screen"><span class="product-view"><img src="${esc(p.media)}" loading="lazy" alt="">${preview}${marker}</span></span>`;
       }
-      return `<button class="project ${p.id}" data-open="${p.id}" aria-haspopup="dialog">
+      if(!visual) visual=`<span class="type-cover">${local(p.title)}</span>`;
+      const effect = ['comms','bonds','sentiment','fairway'].includes(p.id) ? p.id : 'custom-project';
+      return `<button class="project ${effect}" data-open="${esc(p.id)}" aria-haspopup="dialog">
         <span class="cover" aria-hidden="true">${visual}</span>
         <span class="caption"><span><strong>${local(p.title)}</strong><span>${local(p.subtitle)}</span></span><span class="plus">${icon('plus')}</span></span>
       </button>`;
@@ -154,7 +167,7 @@
           <span class="plus">${icon('plus')}</span>
         </summary>
         <div class="details-text"><p>${local(row.detail)}</p>
-        ${row.project ? `<button data-open="${esc(row.project)}">${t(['View research','查看研究'])}</button>` : ''}</div>
+        ${row.project ? `<button data-open="${esc(row.project)}">${t(data.projects.some(p=>p.id===row.project && p.type==='product')?['View product','查看产品']:['View research','查看研究'])}</button>` : ''}</div>
       </details>`).join('');
   }
 
@@ -163,13 +176,14 @@
     if (!p) return;
     stopPreviews();
     let media = window.figure(p.id,lang);
-    if (p.video) media = `<video controls playsinline preload="none" poster="${esc(p.media)}" aria-label="${local(p.caption)}" src="${esc(p.video)}"></video>`;
-    if (p.gallery) media = `<img id="map" src="${esc(p.gallery[0].src)}" alt="${local(p.gallery[0].alt)}">
+    if (p.video) media = `<video controls playsinline preload="none" poster="${esc(p.media)}" aria-label="${local(p.caption)||local(p.title)}" src="${esc(p.video)}"></video>`;
+    if (!p.video && p.media) media = `<img src="${esc(p.media)}" alt="${local(p.title)}">`;
+    if (p.gallery) media = (p.video ? media : '') + `<img id="map" src="${esc(p.gallery[0].src)}" alt="${local(p.gallery[0].alt)}">
         <div class="map-options">${p.gallery.map((m,i) => `<button data-map="${i}" aria-pressed="${i===0}">${esc(m.name)}</button>`).join('')}</div>`;
     $('#case-body').innerHTML = `<p class="kind">${p.type === 'product' ? t(['Product','产品']) : t(['Research','研究'])}</p>
       <h2 id="case-title">${local(p.title)}</h2>
       <h3>${local(p.question)}</h3><p>${local(p.copy[0])}</p>
-      ${media ? `<figure>${media}${p.caption ? `<figcaption>${local(p.caption)}</figcaption>` : ''}</figure>` : ''}
+      ${media ? `<figure>${media}${t(p.caption) ? `<figcaption>${local(p.caption)}</figcaption>` : ''}</figure>` : ''}
       ${p.copy.slice(1).map(part=>`<p>${local(part)}</p>`).join('')}
       ${p.links ? `<div class="links">${p.links.map(l=>external(l.url,t(l.name),local(l.name),'pill secondary')).join('')}</div>` : ''}`;
     if (p.gallery) $$('.map-options button').forEach((button,i,group) => {
@@ -273,7 +287,7 @@
     const now = new Date();
     $('#clock').dateTime = now.toISOString();
     $('#clock').textContent = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'zh-CN', {
-      timeZone:'America/Vancouver',hour:'numeric',minute:'2-digit',hour12:lang==='en'
+      timeZone:data.zone,hour:'numeric',minute:'2-digit',hour12:lang==='en'
     }).format(now);
   }
   function render() {
@@ -284,7 +298,15 @@
     $('.scroll').setAttribute('aria-label', t(['Scroll to selected work','往下查看作品']));
     $('#close').setAttribute('aria-label',t(['Close','关闭']));
     $('#copyright').textContent = `© ${new Date().getFullYear()} ${t(data.fullName)}`;
+    $('#name').innerHTML=esc(data.first)+' <em>'+esc(data.last)+'</em>';
+    $('.signature').innerHTML=esc(data.first)+' <i>'+esc(data.last)+'</i>';
+    $('.logo').setAttribute('aria-label',data.name);
+    $('.hello').textContent=t(data.greeting);
+    $$('[data-city]').forEach(el=>el.textContent=t(data.city));
+    $('.download').hidden = !data.resume;
     $('.download').href = data.resume;
+    $('#phone').parentElement.hidden = !data.phone;
+    $$('.social').forEach(row=>row.hidden = !Object.keys(data.social).length);
     $('#email span:last-child').textContent = data.email;
     $('#email').href = `mailto:${data.email}`;
     $('#phone span:last-child').textContent = data.phone;
@@ -293,6 +315,12 @@
       `<label><input type="checkbox" value="${i}" ${checks.has(String(i))?'checked':''}><span>${icon('check')}</span>${local(pair)}</label>`).join('');
     $('.progress-lines').innerHTML = '<i></i>'.repeat(data.conditions.length);
     renderObjects();
+    if (data.name!=='Kingsley Liu') {
+      const heading=$('#name');
+      heading.style.fontSize='';
+      const width=heading.getBoundingClientRect().width;
+      if (width>innerWidth*.88) heading.style.fontSize=parseFloat(getComputedStyle(heading).fontSize)*innerWidth*.88/width+'px';
+    }
     $$('a[download]').forEach(link => link.onclick = downloadResume);
     gallery();
     timeline();
@@ -305,7 +333,7 @@
     const anchor = $$('main > section').findLast(s => s.getBoundingClientRect().top < innerHeight * .45);
     const y = anchor?.getBoundingClientRect().top;
     lang = lang === 'en' ? 'zh' : 'en';
-    try { localStorage.setItem('kl.locale',lang); } catch {}
+    if (!draft) try { localStorage.setItem('kl.locale',lang); } catch {}
     render();
     if (anchor && anchor.id !== 'top') window.scrollBy({top:anchor.getBoundingClientRect().top-y,behavior:'instant'});
   };
@@ -326,6 +354,20 @@
     });
   }
   updateNav();
+  const jump=document.getElementById(location.hash.slice(1));
+  if (jump && jump.matches('main > section')) jump.scrollIntoView({behavior:'instant'});
+  if(draft?.project) {
+    const trigger=$$('.project').find(el=>el.dataset.open===draft.project);
+    if(trigger) showProject(draft.project,trigger);
+  }
+  document.body.dataset.ready='true';
   window.addEventListener('scroll',updateNav,{passive:true});
   window.addEventListener('resize',updateNav);
-})();
+})().catch(error=>{
+  console.error('Portfolio unavailable',error);
+  const note=document.createElement('div');
+  note.className='load-error';
+  note.innerHTML='<span>Could not load this page · 内容暂时无法加载</span> <button>Retry / 重试</button>';
+  note.querySelector('button').onclick=()=>location.reload();
+  document.body.append(note);
+});
