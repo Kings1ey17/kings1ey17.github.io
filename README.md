@@ -1,6 +1,6 @@
 # Kingsley Liu
 
-[Portfolio](https://kingsley-liu.kingsleyliu518.chatgpt.site) · [Selected work](https://kingsley-liu.kingsleyliu518.chatgpt.site/#work) · [Contact](https://kingsley-liu.kingsleyliu518.chatgpt.site/#connect)
+[Portfolio](https://kings1ey17.github.io) · [Selected work](https://kings1ey17.github.io/#work) · [Contact](https://kings1ey17.github.io/#connect)
 
 I study commerce at UBC and build tools for golfers and PC gamers. This bilingual portfolio brings together Fairway Club, SIDE COMMS, and two studies on convertible bond valuation and media sentiment.
 
