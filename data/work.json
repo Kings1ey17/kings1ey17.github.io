@@ -1,0 +1,170 @@
+{
+  "items": [
+    {
+      "id": "fairway",
+      "type": "product",
+      "title": {
+        "en": "Fairway Club",
+        "zh": "Fairway Club"
+      },
+      "subtitle": {
+        "en": "A golf planner for Metro Vancouver",
+        "zh": "为大温球友设计的约球工具"
+      },
+      "question": {
+        "en": "Where can we get a round in before the rain?",
+        "zh": "下雨之前，还能去哪儿打一场？"
+      },
+      "copy": [
+        {
+          "en": "Planning a round in Vancouver meant checking the forecast, comparing courses and finding a group. I built Fairway Club to keep those decisions together.",
+          "zh": "在温哥华约球，得先看天气，再找球场、凑球友。我做了 Fairway Club，把这几件事放到一起。"
+        },
+        {
+          "en": "Pick a date and compare rainfall by area. The directory separates 71 course routes from 8 practice facilities, so a search for a round won’t send you to a driving range. Your date and course carry through to the group invitation.",
+          "zh": "先定日期，再看各区降雨。我把 71 条球场路线和 8 处练习设施分开整理，想下场的人就不会误选练习场。选定的时间和球场会自动带到组局邀请里。"
+        }
+      ],
+      "media": "/assets/fairway-poster.webp",
+      "video": "/assets/fairway-walkthrough.mp4",
+      "caption": {
+        "en": "18-second walkthrough · Daily forecast and local rainfall",
+        "zh": "18 秒实机演示 · 每日天气和分区降雨"
+      },
+      "links": [
+        {
+          "name": {
+            "en": "Source on GitHub",
+            "zh": "GitHub 源码"
+          },
+          "url": "https://github.com/Kings1ey17/fairway-club"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "id": "comms",
+      "type": "product",
+      "title": {
+        "en": "SIDE COMMS",
+        "zh": "SIDE COMMS"
+      },
+      "subtitle": {
+        "en": "Bilingual maps for CS2 and VALORANT",
+        "zh": "CS2 与 VALORANT 双语报点地图"
+      },
+      "question": {
+        "en": "When I hear “Window”, where should I look?",
+        "zh": "队友说 Window 时，我该看哪里？"
+      },
+      "copy": [
+        {
+          "en": "On Mirage, English-speaking players say “Window” for the spot many Chinese players call “VIP”. A literal translation doesn’t help when you’re in the middle of a round.",
+          "zh": "在 Mirage 上，英语玩家说的 Window，国内玩家常叫它 VIP。对局中只把 Window 翻译成「窗户」，队友还是不知道你在说哪里。"
+        },
+        {
+          "en": "I built a bilingual lookup tool that takes either term to the same pin. Players can search English, Chinese and spoken aliases across 9 CS2 maps and 13 VALORANT maps.",
+          "zh": "我把两种叫法关联到同一个点位。玩家可以在 9 张 CS2 地图和 13 张 VALORANT 地图中，用中英文和口头简称找到对应的位置。"
+        }
+      ],
+      "media": "/assets/mirage-window.webp",
+      "gallery": [
+        {
+          "src": "/assets/mirage-window.webp",
+          "name": "Mirage",
+          "alt": {
+            "en": "Mirage map showing Window and VIP at the same location",
+            "zh": "Mirage 地图上，Window 和 VIP 指向同一点位"
+          }
+        },
+        {
+          "src": "/assets/bind-hookah.webp",
+          "name": "Bind",
+          "alt": {
+            "en": "Bind map showing the Hookah and B Window callout",
+            "zh": "Bind 地图上的 Hookah 和 B 窗报点"
+          }
+        }
+      ],
+      "links": [
+        {
+          "name": {
+            "en": "Try SIDE COMMS",
+            "zh": "体验 SIDE COMMS"
+          },
+          "url": "https://kings1ey17.github.io/sidecomms/"
+        },
+        {
+          "name": {
+            "en": "Source on GitHub",
+            "zh": "GitHub 源码"
+          },
+          "url": "https://github.com/Kings1ey17/sidecomms"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "id": "bonds",
+      "type": "research",
+      "title": {
+        "en": "Convertible bond pricing",
+        "zh": "可转债定价"
+      },
+      "subtitle": {
+        "en": "Modelling early redemption in Chinese markets",
+        "zh": "中国市场的提前赎回条款与估值"
+      },
+      "question": {
+        "en": "What is the right to call a bond early worth?",
+        "zh": "发行人提前赎回的权利，值多少钱？"
+      },
+      "copy": [
+        {
+          "en": "A convertible bond lets the holder exchange debt for shares. An issuer’s right to redeem early can cut that choice short. I modelled that trade-off and checked the analytical solution with 10,000 simulated paths, each with 5,000 time steps.",
+          "zh": "持有人可以把可转债换成股票，但发行人提前赎回可能缩短转股的时间。我把这项权利写进模型，用 10,000 条模拟路径检验解析解，每条路径包含 5,000 个时间步。"
+        },
+        {
+          "en": "I tested the model on 56,707 daily observations from 392 Chinese convertible bonds. Pricing error was 8.6% for my model and 5.6% for the Black–Scholes benchmark. The benchmark was closer to observed prices in this sample.",
+          "zh": "我用 392 只中国可转债的 56,707 条日度数据做了检验。模型的定价误差为 8.6%，Black–Scholes 基准为 5.6%。在这组样本里，基准模型更接近市场价格。"
+        }
+      ],
+      "caption": {
+        "en": "Simulated paths for illustration · Independent research in progress",
+        "zh": "图示为模拟路径 · 独立研究进行中"
+      },
+      "visible": true
+    },
+    {
+      "id": "sentiment",
+      "type": "research",
+      "title": {
+        "en": "Apple & Xiaomi",
+        "zh": "苹果与小米"
+      },
+      "subtitle": {
+        "en": "Media sentiment and stock volatility",
+        "zh": "媒体情绪与股价波动"
+      },
+      "question": {
+        "en": "Whose reaction tracks the market more closely?",
+        "zh": "新闻报道和社交讨论，谁与市场波动更同步？"
+      },
+      "copy": [
+        {
+          "en": "I compared six events for each company. For each event, I scored the tone of news coverage and social posts, then measured how closely those scores tracked the size of the stock price move.",
+          "zh": "我为两家公司各选了六个事件，分别给新闻和社交媒体文本的情绪打分，再比较这些分数与股价变动幅度之间的相关性。"
+        },
+        {
+          "en": "For Xiaomi, social sentiment correlated more strongly with price moves (0.84) than news (0.69). For Apple, news had a slight edge (0.78 versus 0.71). With six events per company, these are patterns to investigate further. They don’t establish cause and effect.",
+          "zh": "在小米的样本中，社交情绪与股价波动的相关性更强（0.84 对 0.69）。在苹果的样本中，新闻略高（0.78 对 0.71）。每家公司仅有六个事件，这些相关性还不能证明因果关系。"
+        }
+      ],
+      "caption": {
+        "en": "Pearson correlations · My AP Research paper, Table 2",
+        "zh": "皮尔逊相关系数 · 我的 AP Research 论文，表 2"
+      },
+      "visible": true
+    }
+  ]
+}

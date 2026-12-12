@@ -1,0 +1,98 @@
+{
+  "items": [
+    {
+      "title": {
+        "en": "University of British Columbia",
+        "zh": "不列颠哥伦比亚大学"
+      },
+      "place": {
+        "en": "Vancouver, BC",
+        "zh": "加拿大 · 温哥华"
+      },
+      "role": {
+        "en": "Bachelor of Commerce",
+        "zh": "商学学士在读"
+      },
+      "date": {
+        "en": "Sep 2026 – May 2030 (expected)",
+        "zh": "2026 年 9 月至 2030 年 5 月（预计）"
+      },
+      "detail": {
+        "en": "I’m studying calculus, linear algebra, accounting and economics at UBC. I received the Outstanding International Student Award.",
+        "zh": "我在 UBC 学习微积分、线性代数、会计与经济学，获得了 UBC 优秀国际学生奖（OIS）。"
+      },
+      "visible": true
+    },
+    {
+      "title": {
+        "en": "Convertible bond valuation",
+        "zh": "可转债估值"
+      },
+      "place": {
+        "en": "Independent research",
+        "zh": "独立研究"
+      },
+      "role": {
+        "en": "Quantitative researcher",
+        "zh": "量化研究"
+      },
+      "date": {
+        "en": "Sep 2026 – Present",
+        "zh": "2026 年 9 月至今"
+      },
+      "detail": {
+        "en": "I’m studying how early redemption affects convertible bond prices, testing analytical solutions with Monte Carlo simulation and market data.",
+        "zh": "我研究提前赎回如何影响可转债价格，并通过蒙特卡洛模拟和市场数据检验解析解。"
+      },
+      "project": "bonds",
+      "visible": true
+    },
+    {
+      "title": {
+        "en": "Weifu ET Hydrogen Energy",
+        "zh": "威孚氢能合资项目"
+      },
+      "place": {
+        "en": "Wuxi, China",
+        "zh": "中国 · 无锡"
+      },
+      "role": {
+        "en": "Administration Management Intern Analyst",
+        "zh": "行政管理分析实习生"
+      },
+      "date": {
+        "en": "Jul – Aug 2025",
+        "zh": "2025 年 7 月至 8 月"
+      },
+      "detail": {
+        "en": "I updated financial models tracking project costs and capital allocation for a hydrogen joint venture. I also turned discussions with German partners into financial and operating briefs for management.",
+        "zh": "我协助更新氢能合资项目的财务模型，跟踪项目成本和资本配置，并将与德国合作方的会议内容整理成供管理层使用的财务与经营简报。"
+      },
+      "visible": true
+    },
+    {
+      "title": {
+        "en": "Apple & Xiaomi",
+        "zh": "苹果与小米"
+      },
+      "place": {
+        "en": "AP Research",
+        "zh": "AP Research"
+      },
+      "role": {
+        "en": "Independent researcher",
+        "zh": "独立研究"
+      },
+      "date": {
+        "en": "May – Aug 2024",
+        "zh": "2024 年 5 月至 8 月"
+      },
+      "detail": {
+        "en": "I used VADER and a Chinese financial dictionary to compare news and social media sentiment around company announcements.",
+        "zh": "我用 VADER 和中文金融词典，比较公司公告前后的新闻报道与社交媒体情绪。"
+      },
+      "project": "sentiment",
+      "visible": true
+    }
+  ]
+}

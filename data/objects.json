@@ -1,0 +1,117 @@
+{
+  "photo": {
+    "name": {
+      "en": "UBC Vancouver photo",
+      "zh": "温哥华 UBC 拍立得"
+    },
+    "title": {
+      "en": "UBC Vancouver",
+      "zh": "UBC 温哥华校区"
+    },
+    "note": {
+      "en": "I study commerce at UBC on the Pacific coast. I expect to graduate in 2030.",
+      "zh": "我在太平洋边的 UBC 读商科，预计 2030 年毕业。"
+    },
+    "target": "#experience",
+    "action": {
+      "en": "My experience",
+      "zh": "我的经历"
+    },
+    "visible": true
+  },
+  "travel": {
+    "name": {
+      "en": "Suitcase",
+      "zh": "旅行箱"
+    },
+    "title": {
+      "en": "Travelling",
+      "zh": "旅行足迹"
+    },
+    "note": {
+      "en": "Seven stops from my travel map. Tokyo, Osaka, Kyoto, Los Angeles, San Francisco, Melbourne and Sydney.",
+      "zh": "旅行地图上的七站。东京、大阪、京都、洛杉矶、旧金山、墨尔本和悉尼。"
+    },
+    "visible": true
+  },
+  "calculator": {
+    "name": {
+      "en": "Calculator",
+      "zh": "计算器"
+    },
+    "title": {
+      "en": "56,707",
+      "zh": "56,707"
+    },
+    "note": {
+      "en": "Daily observations I used to test a pricing model for 392 convertible bonds.",
+      "zh": "我用 392 只可转债的 56,707 条日度数据，检验定价模型。"
+    },
+    "target": "bonds",
+    "action": {
+      "en": "See the research",
+      "zh": "查看研究"
+    },
+    "visible": true
+  },
+  "keys": {
+    "name": {
+      "en": "WASD keycaps",
+      "zh": "WASD 键帽"
+    },
+    "title": {
+      "en": "SIDE COMMS",
+      "zh": "SIDE COMMS"
+    },
+    "note": {
+      "en": "“Window” or “VIP”? I built a map so teammates can speak the same language.",
+      "zh": "队友说的 Window 就是 VIP 吗？我做了一张双语报点地图。"
+    },
+    "target": "comms",
+    "action": {
+      "en": "See the project",
+      "zh": "查看项目"
+    },
+    "visible": true
+  },
+  "cycling": {
+    "name": {
+      "en": "Road bike",
+      "zh": "公路自行车"
+    },
+    "title": {
+      "en": "Cycling",
+      "zh": "骑行"
+    },
+    "note": {
+      "en": "Off the screen, I’m into cycling. Know a good route around Vancouver? I’d love to hear about it.",
+      "zh": "离开屏幕，我也喜欢骑行。你有喜欢的温哥华骑行路线吗？欢迎推荐给我。"
+    },
+    "target": "#connect",
+    "action": {
+      "en": "Share a route",
+      "zh": "推荐路线"
+    },
+    "visible": true
+  },
+  "golf": {
+    "name": {
+      "en": "Golf ball",
+      "zh": "高尔夫球"
+    },
+    "title": {
+      "en": "Fairway Club",
+      "zh": "Fairway Club"
+    },
+    "note": {
+      "en": "Where can we play before it rains? I built a golf planner for Metro Vancouver.",
+      "zh": "下雨前，还能去哪儿打一场？我为大温球友做了约球工具。"
+    },
+    "target": "fairway",
+    "action": {
+      "en": "See the project",
+      "zh": "查看项目"
+    },
+    "visible": true
+  }
+}

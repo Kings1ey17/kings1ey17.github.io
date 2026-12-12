@@ -1,0 +1,17 @@
+{
+  "first": "Kingsley",
+  "last": "Liu",
+  "fullName": {
+    "en": "Chenrui (Kingsley) Liu",
+    "zh": "刘宸睿 · Kingsley Liu"
+  },
+  "greeting": {
+    "en": "Hi, I’m",
+    "zh": "你好，我是"
+  },
+  "city": {
+    "en": "Vancouver, BC",
+    "zh": "温哥华"
+  },
+  "timezone": "America/Vancouver"
+}
