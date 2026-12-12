@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f4">
+  <meta name="description" content="Kingsley Liu, a commerce student at UBC in Vancouver. Explore Fairway Club, SIDE COMMS and research on convertible bonds and media sentiment.">
+  <title>Kingsley Liu — Products &amp; Research</title>
+  <link rel="icon" href="assets/kl.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/collection.webp" as="image">
+  <link rel="preload" href="assets/desk.webp" as="image">
+  <link rel="preload" href="assets/play.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="figures.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="halftone.js" defer></script>
+</head>
+<body>
+  <a href="#work" class="skip" data-en="Skip to work" data-zh="跳至作品">Skip to work</a>
+  <header>
+    <div class="edge">
+      <a href="#top" class="logo" aria-label="Kingsley Liu"><img src="assets/kl.svg" width="46" height="28" alt="KL"></a>
+      <nav>
+        <a href="#work" data-en="Work" data-zh="作品">Work</a>
+        <a href="#experience" data-en="Experience" data-zh="经历">Experience</a>
+        <a href="#connect" data-en="Connect" data-zh="联系">Connect</a>
+      </nav>
+      <button class="language"><span lang="en">EN</span><i>/</i><span lang="zh-Hans">中文</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="top" aria-labelledby="name">
+      <canvas class="seventeen" aria-hidden="true"></canvas>
+      <div class="stage">
+        <div class="intro">
+          <div class="hello" data-en="Hi, I’m" data-zh="你好，我是">Hi, I’m</div>
+          <h1 id="name">Kingsley <em>Liu</em></h1>
+          <div class="actions">
+            <a class="pill primary" href="#work"><span data-icon="grid"></span><span data-en="View work" data-zh="看作品">View work</span></a>
+            <a class="pill secondary" href="#connect"><span data-icon="mail"></span><span data-en="Get in touch" data-zh="联系我">Get in touch</span></a>
+          </div>
+        </div>
+        <div id="objects"></div>
+        <div class="hint" aria-hidden="true">
+          <svg width="79" height="46" viewBox="0 0 79 46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">
+            <path d="M75 40C58 44 30 33 25 19C21 5 40 6 37 19C34 34 10 22 4 4M3 16Q2 8 4 3Q10 4 16 9"/>
+          </svg>
+          <span data-en="Click to flip" data-zh="点一下翻面">Click to flip</span>
+        </div>
+      </div>
+      <div class="hero-base edge">
+        <div class="location"><span data-icon="pin"></span><span data-en="Vancouver, BC" data-zh="温哥华">Vancouver, BC</span><span class="divider"></span><time id="clock"></time></div>
+        <a class="scroll" href="#work"><span></span></a>
+        <a class="download" download="Kingsley_Liu_Resume.pdf"><span data-icon="download"></span><span data-en="Résumé" data-zh="下载简历">Résumé</span></a>
+      </div>
+    </section>
+    <section id="work" class="block" aria-labelledby="work-title">
+      <div class="section-bar">
+        <h2 id="work-title" data-en="Selected work" data-zh="精选作品">Selected work</h2>
+        <div class="filters">
+          <button data-filter="all" data-en="All" data-zh="全部" aria-pressed="true">All</button>
+          <button data-filter="product" data-en="Products" data-zh="产品" aria-pressed="false">Products</button>
+          <button data-filter="research" data-en="Research" data-zh="研究" aria-pressed="false">Research</button>
+        </div>
+      </div>
+      <div class="projects"></div>
+    </section>
+    <section id="experience" class="block" aria-labelledby="experience-title">
+      <h2 id="experience-title" data-en="Experience" data-zh="个人经历">Experience</h2>
+      <div id="timeline"></div>
+    </section>
+    <section id="connect" class="block" aria-labelledby="connect-title">
+      <div class="conversation">
+        <h2 id="connect-title" data-en="Let’s talk." data-zh="聊一聊。">Let’s talk.</h2>
+        <fieldset>
+          <legend data-en="Do we think alike?" data-zh="我们有这些共识吗？">Do we think alike?</legend>
+          <div id="conditions"></div>
+        </fieldset>
+        <p id="reveal-status" role="status"></p>
+      </div>
+      <div class="card-stage">
+        <div class="business-card">
+          <div class="card-face card-front">
+            <div class="card-edge"><img class="card-logo" src="assets/kl.svg" width="44" alt="KL"><span data-en="Vancouver, BC" data-zh="温哥华">Vancouver, BC</span></div>
+            <div class="card-art" aria-hidden="true"></div>
+            <div class="card-edge card-bottom">
+              <span id="progress"></span>
+              <div class="progress-lines" aria-hidden="true"></div>
+              <button class="turn-card" id="reveal" hidden><span data-icon="turn"></span><span data-en="Show contacts" data-zh="查看联系方式">Show contacts</span></button>
+            </div>
+          </div>
+          <div class="card-face card-back" inert>
+            <div class="card-edge">
+              <span class="signature">Kingsley <i>Liu</i></span>
+              <button class="turn-card" id="reset-card"><span data-icon="turn"></span><span data-en="Flip back" data-zh="翻回正面">Flip back</span></button>
+            </div>
+            <div class="contact-list">
+              <div><a id="email"><span data-icon="mail"></span><span></span></a><button id="copy"><span data-icon="copy"></span><span aria-live="polite"></span></button></div>
+              <div><a id="phone"><span data-icon="phone"></span><span></span></a></div>
+              <div class="social with-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="edge"><span id="copyright"></span><a href="#top" data-en="Back to top" data-zh="回到顶部">Back to top</a></footer>
+  <dialog id="case" aria-labelledby="case-title"><div class="case-wrap"><button id="close" autofocus data-icon="close"></button><div id="case-body"></div></div></dialog>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+screenshots/
+node_modules/
+*.log
+.env
+.env.*
+.openai/
+*.zip
+*.tar
