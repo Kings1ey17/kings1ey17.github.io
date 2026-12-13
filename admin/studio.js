@@ -161,7 +161,7 @@ function state(){
   }
   return copy;
 }
-window.getStudioDraft=()=>({docs:state(),blobs,lang,project:edit?.key==='work'?edit.value.id:null});
+window.getStudioDraft=()=>({docs:state(),blobs,lang,object:edit?.key==='objects'?edit.slot:null,project:edit?.key==='work'?edit.value.id:null});
 const sizes={desktop:[1440,900],phone:[390,844]};
 const resize=new ResizeObserver(entries=>{
   for(const {target,contentRect:r} of entries){
@@ -252,9 +252,9 @@ function block(){
       `<div class="entrygrid">${docs.work.items.map((p,i)=>`<article class="box">${workTile(p,i,true)}${actions(p,i)}</article>`).join('')}</div>`);
   }
   if(section==='objects'){
-    return headline('选择物件，更换图片、翻面文字或关联作品。')+`<div class="grid objects">${fields('objects').map(f=>{
+    return headline('点击物件即可编辑相册、封面和跳转目标。')+`<div class="grid objects">${fields('objects').map(f=>{
       const o=docs.objects[f.name]||{};
-      return editBtn(`<span class="art">${prop(f.name,o.image)}</span><span class="caption"><b>${esc(o.name?.zh||f.label)}</b>${icon('pen')}</span><small>${o.visible===false?'已隐藏':esc(o.title?.en)}</small>`,'objects',f.name,'','tile'+(o.visible===false?' off':''));
+      return editBtn(`<span class="art">${prop(f.name,o.image)}</span><span class="caption"><b>${esc(o.name?.zh||f.label)}</b>${icon('pen')}</span><small>${o.visible===false?'已隐藏':esc(o.title?.en)+(o.gallery?.length?' · '+o.gallery.length+' 张照片':o.target==='#atlas'?' · 旅行站':'')}</small>`,'objects',f.name,'','tile'+(o.visible===false?' off':''));
     }).join('')}</div><p class="muted helper">简历夹在「简历下载」中单独管理。</p>`;
   }
   if(section==='help')return headline('发布、隐私与域名设置。')+guide();
@@ -327,7 +327,7 @@ function inputFor(f,path,value){
   }
   if(f.name==='target'||f.name==='project'||f.type==='select'){
     let options=f.options?.values;
-    if(!options)options=[{value:'',label:'无关联'},...(f.name==='target'?['experience','work','connect'].map((name,i)=>({value:'#'+name,label:['经历板块','作品板块','联系板块'][i]})):[]),
+    if(!options)options=[{value:'',label:'无关联'},...(f.name==='target'?['experience','work','connect','atlas'].map((name,i)=>({value:'#'+name,label:['经历板块','作品板块','联系板块','漫游志 · 旅行网站'][i]})):[]),
       ...docs.work.items.map(p=>({label:p.title.en+(p.visible===false?'（已隐藏）':''),value:p.id}))];
     return `<div class="field">${label}<select ${attrs}>${options.map(o=>`<option value="${esc(o.value)}" ${o.value===value?'selected':''}>${esc(o.label)}</option>`).join('')}</select></div>`;
   }
@@ -470,6 +470,7 @@ function guide(){
   return `<div class="box help">
     <details open><summary>如何更新一件作品？</summary><p>从「作品管理」打开作品，填写中英文内容，上传图片或演示视频。点击「预览」检查效果，再点「保存草稿」。更换简历时，从「简历下载」上传一份可以公开的 PDF。</p></details>
     <details open><summary>如何让别人看到改动？</summary><p>点击「发布」，下载更新包并解压。通过页面提供的链接进入 GitHub 的 data 文件夹，拖入解压后的所有文件，确认提交到 main。等 <a href="${git}/actions" target="_blank" rel="noopener">GitHub Pages 构建</a> 完成，回这里刷新查看。也可以把更新包交给有仓库写入权限的 AI 发布。</p></details>
+    <details><summary>怎么更新键帽、公路车和行李箱？</summary><p>在「首页物件」选择键帽或公路车，向下找到「相册照片」。用「添加」上传照片并填写中英文说明，箭头可以调整顺序。行李箱通过「漫游志 · 旅行网站」打开独立旅行站，直接在旅行站管理照片即可。</p></details>
     <details><summary>能直接发布吗？</summary><p>在装有 Python 3 和已登录 GitHub CLI 的电脑上，可以使用 ${outside(git+'/blob/main/README.md#local','本机版')}。从本机版开始编辑，保存草稿后点击「发布 → 确认发布」。网页版和本机版的草稿各自保存在当前浏览器中。</p></details>
     <details><summary>谁能修改我的网站？</summary><p>网页版的访问者只能在自己的浏览器里试改。只有通过 GitHub 权限验证的人才能更改线上网站。草稿存在本机，浏览器清理数据后会丢失。隐藏条目不会从公开仓库或历史版本移除信息。</p></details>
     <details><summary>Pages CMS 和 GitHub Pages 有何区别？</summary><p>表单读取 Pages CMS 的 .pages.yml 配置，GitHub Pages 负责发布网站。当前使用 GitHub 自己的提交页面，没有给第三方账户级权限。此处的草稿不会同步到托管版 Pages CMS。</p></details>

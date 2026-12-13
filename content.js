@@ -49,8 +49,9 @@
       }
       const o=objects[id];
       if (!visible(o)) continue;
-      const target = seen.has(o.target)||['#connect','#experience','#work'].includes(o.target) ? o.target : '';
-      props.push({id,name:pair(o.name),title:pair(o.title),note:pair(o.note),target,image:image(o.image),
+      const target = seen.has(o.target)||['#connect','#experience','#work','#atlas'].includes(o.target) ? o.target : '';
+      const gallery=list(o.gallery).map(g=>({src:image(g.src),caption:pair(g.caption)})).filter(g=>g.src);
+      props.push({id,name:pair(o.name),title:pair(o.title),note:pair(o.note),target,image:image(o.image),gallery,
         action:pair(o.action)[0]?pair(o.action):['View','查看']});
     }
     let zone=profile.timezone;

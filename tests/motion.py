@@ -19,6 +19,12 @@ with sync_playwright() as pw:
             page.keyboard.press('Enter')
             page.keyboard.press('Escape')
             page.keyboard.press('Space')
+            if item in ('travel','keys','cycling'):
+                page.wait_for_selector('dialog.viewer[open]')
+                assert page.locator('#close').evaluate("el=>document.activeElement===el")
+                page.keyboard.press('Escape')
+                assert obj.locator('.front').evaluate("el=>el===document.activeElement")
+                continue
             page.wait_for_function("""() => document.querySelector('.flipped .reverse')
              && !document.querySelector('.flipped .reverse').getAnimations().length""")
             assert obj.locator('.unflip').evaluate("e=>e===document.activeElement")

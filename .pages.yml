@@ -42,10 +42,18 @@ components:
       - {name: visible, component: display}
       - {name: name, label: 物件名称, component: pair, required: true}
       - {name: image, label: 替换图片, component: picture, description: 推荐透明背景。留空时使用原版实物。}
-      - {name: title, label: 背面标题, component: pair, required: true}
-      - {name: note, label: 背面短句, component: paragraph, required: true}
-      - {name: target, type: string, label: 跳转目标, description: '填写作品标识，或 #experience、#work、#connect。留空隐藏按钮。'}
+      - {name: title, label: 物件标题, component: pair, required: true}
+      - {name: note, label: 简介, component: paragraph, required: true}
+      - {name: target, type: string, label: 跳转目标, description: '填写作品标识，或 #experience、#work、#connect。#atlas 打开漫游志。留空隐藏按钮。'}
       - {name: action, label: 按钮文字, component: pair}
+      - name: gallery
+        label: 相册照片
+        description: 有照片时，点击物件直接打开相册，第一张是封面。移除全部照片后恢复原来的交互。
+        type: object
+        list: true
+        fields:
+          - {name: src, label: 照片, component: picture, required: true}
+          - {name: caption, label: 照片说明, component: pair, required: true}
 
 content:
   - name: profile

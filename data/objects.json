@@ -25,14 +25,19 @@
       "zh": "旅行箱"
     },
     "title": {
-      "en": "Travelling",
-      "zh": "旅行足迹"
+      "en": "Kingsley’s Atlas",
+      "zh": "漫游志"
     },
     "note": {
-      "en": "Seven stops from my travel map. Tokyo, Osaka, Kyoto, Los Angeles, San Francisco, Melbourne and Sydney.",
-      "zh": "旅行地图上的七站。东京、大阪、京都、洛杉矶、旧金山、墨尔本和悉尼。"
+      "en": "Places, photos and ticket stubs from my travels.",
+      "zh": "沿途的城市、照片和留下的票根。"
     },
-    "visible": true
+    "visible": true,
+    "target": "#atlas",
+    "action": {
+      "en": "Open full site",
+      "zh": "独立打开"
+    }
   },
   "calculator": {
     "name": {
@@ -60,19 +65,49 @@
       "zh": "WASD 键帽"
     },
     "title": {
-      "en": "SIDE COMMS",
-      "zh": "SIDE COMMS"
+      "en": "My setup",
+      "zh": "我的游戏外设"
     },
     "note": {
-      "en": "“Window” or “VIP”? I built a map so teammates can speak the same language.",
-      "zh": "队友说的 Window 就是 VIP 吗？我做了一张双语报点地图。"
+      "en": "The boards and mice on my desk.",
+      "zh": "桌上的机械键盘和鼠标。"
     },
     "target": "comms",
     "action": {
-      "en": "See the project",
-      "zh": "查看项目"
+      "en": "SIDE COMMS",
+      "zh": "SIDE COMMS"
     },
-    "visible": true
+    "visible": true,
+    "gallery": [
+      {
+        "src": "/assets/albums/keyboard.webp",
+        "caption": {
+          "en": "Blue and white keycaps on my mechanical keyboard",
+          "zh": "蓝白渐变的机械键盘"
+        }
+      },
+      {
+        "src": "/assets/albums/white-mouse.webp",
+        "caption": {
+          "en": "A white ROG mouse, fresh out of the box",
+          "zh": "刚开箱的白色 ROG 鼠标"
+        }
+      },
+      {
+        "src": "/assets/albums/shells.webp",
+        "caption": {
+          "en": "Two mice, two very different shells",
+          "zh": "两只鼠标，两种不同的外壳"
+        }
+      },
+      {
+        "src": "/assets/albums/desk.webp",
+        "caption": {
+          "en": "My desk after dark",
+          "zh": "夜里的游戏桌面"
+        }
+      }
+    ]
   },
   "cycling": {
     "name": {
@@ -80,19 +115,56 @@
       "zh": "公路自行车"
     },
     "title": {
-      "en": "Cycling",
-      "zh": "骑行"
+      "en": "On two wheels",
+      "zh": "骑行相册"
     },
     "note": {
-      "en": "Off the screen, I’m into cycling. Know a good route around Vancouver? I’d love to hear about it.",
-      "zh": "离开屏幕，我也喜欢骑行。你有喜欢的温哥华骑行路线吗？欢迎推荐给我。"
+      "en": "Rides around Wuxi and Suzhou.",
+      "zh": "骑过无锡和苏州的水岸。"
     },
     "target": "#connect",
     "action": {
       "en": "Share a route",
       "zh": "推荐路线"
     },
-    "visible": true
+    "visible": true,
+    "gallery": [
+      {
+        "src": "/assets/albums/sunset.webp",
+        "caption": {
+          "en": "A lakeside stop at sunset",
+          "zh": "日落时，在湖边停一会儿"
+        }
+      },
+      {
+        "src": "/assets/albums/suzhou.webp",
+        "caption": {
+          "en": "Jinji Lake, Suzhou · Across from the Gate of the Orient",
+          "zh": "苏州金鸡湖 · 隔湖看东方之门"
+        }
+      },
+      {
+        "src": "/assets/albums/red-bikes.webp",
+        "caption": {
+          "en": "Two red road bikes by the water",
+          "zh": "水边的两辆红色公路车"
+        }
+      },
+      {
+        "src": "/assets/albums/riverside.webp",
+        "caption": {
+          "en": "The last light on the riverside path",
+          "zh": "沿河骑行，天色渐暗"
+        }
+      },
+      {
+        "src": "/assets/albums/night-ride.webp",
+        "caption": {
+          "en": "A night ride with the club",
+          "zh": "和车友一起夜骑"
+        }
+      }
+    ]
   },
   "golf": {
     "name": {

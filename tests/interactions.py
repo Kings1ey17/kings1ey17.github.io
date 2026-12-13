@@ -32,16 +32,46 @@ with sync_playwright() as pw:
         for thing in ['calculator','keys','golf','travel','cycling','photo']:
             page.evaluate("scrollTo(0,0)")
             click('.'+thing+' .front')
-            card=find('.flipped .reverse').bounding_box()
-            assert 0<card['x']<w-card['width'], (w,thing,card)
-            if thing in ('calculator','golf','travel','cycling'): snap(thing)
-            if thing=='travel':
-                click('.flipped .unflip')
-            elif thing in ('photo','cycling'):
-                click('.flipped .reverse a')
-                assert page.url.endswith('#experience' if thing=='photo' else '#connect')
+            if thing in ('keys','travel','cycling'):
+                assert find('#case.viewer').is_visible()
+                if thing=='travel':
+                    expected='https://kingsley-travels.kingsleyliu518.chatgpt.site/?lang='+lang
+                    assert find('iframe').get_attribute('src')==expected
+                    assert find('.viewer-action').get_attribute('href')==expected
+                    click('#close')
+                    find('iframe').wait_for(state='detached')
+                    continue
+                count=4 if thing=='keys' else 5
+                assert find('.photo-strip button').count()==count
+                page.wait_for_selector('.photo-mat img')
+                page.evaluate("Promise.all(Array.from(document.querySelectorAll('.photo-strip img'),i=>i.decode()))")
+                if w<500:
+                    assert find('#case').bounding_box()['height']<h*.95
+                snap(thing)
+                click('.photo-arrow.next')
+                assert find('.photo-index').inner_text()==f'02 / 0{count}'
+                if w==390:
+                    page.wait_for_function("document.querySelector('.photo-mat img').src===document.querySelector('[data-slide=\"1\"] img').src")
+                    snap(thing+'-second')
+                page.keyboard.press('ArrowLeft')
+                assert find('.photo-index').inner_text().startswith('01')
+                click('[data-slide="2"]')
+                assert find('.photo-index').inner_text().startswith('03')
+                click('.viewer-action')
+                if thing=='cycling':
+                    page.wait_for_url('**/index.html#connect')
+                    assert not find('#case').is_visible(), (page.url,find('#case').get_attribute('class'))
+                    continue
             else:
+                card=find('.flipped .reverse').bounding_box()
+                assert 0<card['x']<w-card['width'], (w,thing,card)
+                if thing in ('calculator','golf'): snap(thing)
+                if thing=='photo':
+                    click('.flipped .reverse a')
+                    assert page.url.endswith('#experience')
+                    continue
                 click('.flipped [data-open]')
+            if thing in ('keys','calculator','golf'):
                 assert find('#case').is_visible()
                 if thing=='keys':
                     click('button[data-map="1"]')
@@ -59,6 +89,9 @@ with sync_playwright() as pw:
                         errors.append('video')
                 page.keyboard.press('Escape')
                 assert not find('dialog').is_visible()
+                if thing=='keys':
+                    assert not find('.flipped').count()
+                    continue
                 assert find('.flipped').count()==1
                 page.keyboard.press('Escape')
                 assert find('.flipped').count()==0

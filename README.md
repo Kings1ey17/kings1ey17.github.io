@@ -4,13 +4,19 @@
 
 网站保留中英文切换、点阵「十七」、实物翻面、作品演示和联系名片。KL Studio 与前台共用同一份数据，支持电脑和手机预览。
 
+## 物件与相册
+
+- [行李箱](https://kings1ey17.github.io/#travel) 打开[漫游志的公开页面](https://kingsley-travels.kingsleyliu518.chatgpt.site/)。访客点击后才加载，原站新增的旅行内容会自动出现在这里。行李箱跟随当前中英文选择，进入后可以独立切换。若载入超过 10 秒，可以在原地重试或点击右上角独立打开。
+- [WASD 键帽](https://kings1ey17.github.io/#keys) 和[公路车](https://kings1ey17.github.io/#cycling) 打开照片。点缩略图、左右滑动或按键盘方向键可以换图。按 Esc 返回。
+- 在 [首页物件](https://kings1ey17.github.io/admin/#objects) 选择物件，找到「相册照片」。上传图片、填写中英文说明，用上下箭头排序。移除全部照片后将恢复翻面卡片或设定的旅行站入口。建议上传前去除照片的定位信息并检查画面里的隐私。
+
 ## 日常更新
 
 | 想改什么 | 打开哪个板块 |
 | --- | --- |
 | 新增项目、更新演示或调整顺序 | [作品管理](https://kings1ey17.github.io/admin/#work) |
 | 增加实习或研究经历、关联项目 | [个人经历](https://kings1ey17.github.io/admin/#experience) |
-| 换物件图片、背面文字或跳转目标 | [首页物件](https://kings1ey17.github.io/admin/#objects) |
+| 管理相册、物件封面、背面文字和跳转目标 | [首页物件](https://kings1ey17.github.io/admin/#objects) |
 | 更换可公开的 PDF | [简历下载](https://kings1ey17.github.io/admin/#resume) |
 | 修改姓名、城市、问候语和时区 | [个人资料](https://kings1ey17.github.io/admin/#profile) |
 | 修改电话、邮箱、社交链接和勾选条件 | [联系名片](https://kings1ey17.github.io/admin/#contact) |
@@ -58,5 +64,6 @@ python3 tests/interactions.py
 python3 tests/motion.py
 python3 tests/ripple.py
 python3 tests/studio.py
+python3 tests/albums.py
 python3 tests/publisher.py
 ```

@@ -17,6 +17,8 @@
   const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"','&quot;');
   const local = pair => esc(t(pair));
   const icons = {
+    chevron: '<path d="m9 5 7 7-7 7"/>',
+    out: '<path d="M6 18 18 6M7 6h11v11"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v3.5q0 1 1 1h14q1 0 1-1V16"/>',
     turn: '<path d="M5 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8M8 3 5 6l3 3M5 18H3V9"/>',
     phone: '<path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3.4a2 2 0 0 0-1.5-1.9l-3.5-1-2.8 2.5a15 15 0 0 1-5.5-5.5L10 8.2 9 4.5A2 2 0 0 0 7 3Z"/>',
@@ -63,6 +65,14 @@
           <a href="${esc(data.resume)}" download="Kingsley_Liu_Resume.pdf" class="resume-link" aria-label="${local(item.name)}" title="${local(item.name)}">
             <span class="cutout"></span><span class="download-badge">${icon('download')}</span>
           </a></div>`;
+      }
+      if (isViewer(item)) {
+        const hint = item.gallery.length ? t(['View photos','查看相册']) : t(['Open atlas','打开漫游志']);
+        return `<div class="object ${item.id}">
+          <button class="front viewer-trigger" aria-haspopup="dialog" aria-controls="case"
+            aria-label="${local(item.name)} · ${hint}"><span class="cutout"></span>
+            <span class="viewer-label" aria-hidden="true">${hint} ${icon('out')}</span>
+          </button></div>`;
       }
       const action = !item.target ? '' : item.target.startsWith('#')
         ? `<a href="${esc(item.target)}">${local(item.action)}</a>`
@@ -171,9 +181,197 @@
       </details>`).join('');
   }
 
+  // The atlas stays on its own public host. Photos live in this portfolio.
+  const atlasUrl = 'https://kingsley-travels.kingsleyliu518.chatgpt.site/';
+  const atlasLink = () => atlasUrl+'?lang='+lang;
+  const body = $('#case-body');
+  const isViewer = item => item?.gallery?.length || item?.target==='#atlas';
+  const jumpLink = item => {
+    const label=local(item.action)+icon('out');
+    if (item.target==='#atlas') return external(atlasLink(),t(item.action),label,'viewer-action');
+    if (!item.target) return '';
+    if (item.target.startsWith('#')) return `<a class="viewer-action" href="${esc(item.target)}">${label}</a>`;
+    return `<button class="viewer-action" data-open="${esc(item.target)}">${label}</button>`;
+  };
+  let activeViewer=null;
+  function clearViewer(){
+    if(!activeViewer) return;
+    activeViewer.abort();
+    activeViewer=null;
+    dialog.classList.remove('viewer','atlas-view','album-view');
+    if(dialog.dataset.hash===location.hash) history.replaceState(null,'',location.pathname+location.search);
+    delete dialog.dataset.hash;
+  }
+  function showViewer(item,trigger){
+    if(!isViewer(item)) return;
+    stopPreviews();
+    closeObject(false);
+    clearViewer();
+    activeViewer=new AbortController();
+    const {signal}=activeViewer;
+    const photos=item.gallery;
+    dialog.classList.add('viewer',photos.length?'album-view':'atlas-view');
+    dialog.dataset.hash='#'+item.id;
+    const rect=trigger.getBoundingClientRect();
+    dialog.style.setProperty('--from-x',(rect.left+rect.width/2)/innerWidth*100+'%');
+    dialog.style.setProperty('--from-y',(rect.top+rect.height/2)/innerHeight*100+'%');
+    body.innerHTML=`<div class="viewer-heading">
+      <div><h2 id="case-title">${local(item.title)}</h2>
+      <span class="viewer-note">${local(item.note)}</span></div>${jumpLink(item)}
+    </div>`;
+    if(!photos.length){
+      mountAtlas(item,signal);
+    }else{
+      mountPhotos(photos,signal);
+    }
+    if(!dialog.open) dialog.showModal();
+    dialog.scrollTop=0;
+    $('#close').focus({preventScroll:true});
+  }
+
+  function mountAtlas(item,signal){
+    const src=atlasLink();
+    body.insertAdjacentHTML('beforeend',`<div class="atlas-frame">
+      <div class="atlas-status" role="status">
+        <span>${t(['Opening the atlas…','正在打开漫游志…'])}</span>
+        <button type="button" hidden>${t(['Try again','重试'])}</button>
+      </div>
+      <iframe title="${local(item.title)}" referrerpolicy="no-referrer" inert
+        sandbox="allow-scripts allow-same-origin allow-downloads allow-popups" allow="fullscreen"></iframe></div>`);
+    const frame=$('iframe',body),status=$('.atlas-status',body);
+    const retry=$('button',status),message=$('span',status);
+    const initial=message.textContent;
+    let timer;
+    // An iframe also fires 'load' on failed navigation. Wait for the journal
+    // itself, and only accept its ready message from this particular frame.
+    window.addEventListener('message',event=>{
+      if(event.origin!==new URL(src).origin || event.source!==frame.contentWindow ||
+         event.data!=='kingsley-atlas:ready') return;
+      clearTimeout(timer);
+      status.hidden=true;
+      frame.inert=false;
+      frame.classList.add('loaded');
+    },{signal});
+    signal.addEventListener('abort',()=>clearTimeout(timer),{once:true});
+    function load(){
+      retry.hidden=true;
+      message.textContent=initial;
+      timer=setTimeout(()=>{
+        message.textContent=t(['Still waiting for the atlas. Try again or open the full site above.',
+          '漫游志加载较慢，请重试或在右上角独立打开。']);
+        retry.hidden=false;
+      },10000);
+      frame.src=src;
+    }
+    retry.onclick=load;
+    load();
+  }
+
+  function mountPhotos(photos,signal){
+    const total=photos.length;
+    const num=n=>String(n).padStart(2,'0');
+    const prev=t(['Previous photo','上一张']),next=t(['Next photo','下一张']);
+    const thumbs=photos.map((p,i)=>`<button type="button" data-slide="${i}" aria-label="${i+1} · ${local(p.caption)}">
+      <img src="${esc(p.src)}" alt=""></button>`).join('');
+    body.insertAdjacentHTML('beforeend',`
+      <div class="photo-stage">
+        <div class="photo-mat"></div>
+        ${total>1?`<button class="photo-arrow prev" aria-label="${prev}">${icon('chevron')}</button>
+        <button class="photo-arrow next" aria-label="${next}">${icon('chevron')}</button>`:''}
+      </div>
+      <div class="photo-legend" role="status" aria-live="polite" aria-atomic="true">
+        <span class="photo-caption"></span><span class="photo-index"></span>
+      </div>
+      ${total>1?`<div class="photo-strip" role="group" aria-label="${t(['Choose a photo','选择照片'])}">${thumbs}</div>`:''}`);
+    const stage=$('.photo-stage',body),mat=$('.photo-mat',body),strip=$('.photo-strip',body);
+    const tiles=$$('[data-slide]',body);
+    let pos=0;
+    function select(i,direction=0){
+      pos=(i+total)%total;
+      const photo=photos[pos];
+      const img=new Image();
+      img.alt=t(photo.caption);
+      img.draggable=false;
+      img.onload=()=>{
+        if(signal.aborted||photos[pos]!==photo)return;
+        mat.replaceChildren(img);
+        if(!reduced.matches && direction) img.animate(
+          [{opacity:.1,transform:'translateX('+direction*18+'px)'},{opacity:1,transform:'none'}],
+          {duration:285,easing:'cubic-bezier(.23,1,.32,1)'});
+      };
+      img.onerror=()=>{
+        if(!signal.aborted && photos[pos]===photo) mat.textContent=t(['Photo unavailable','图片暂时无法加载']);
+      };
+      img.src=photo.src;
+      $('.photo-caption',body).textContent=t(photo.caption);
+      $('.photo-index',body).textContent=num(pos+1)+' / '+num(total);
+      tiles.forEach((tile,k)=>tile.setAttribute('aria-pressed',String(k===pos)));
+      if(strip && direction){
+        const tile=tiles[pos];
+        strip.scrollTo({left:tile.offsetLeft+(tile.offsetWidth-strip.clientWidth)/2,behavior:reduced.matches?'instant':'smooth'});
+      }
+    }
+    select(0);
+    if(total<2) return;
+    const step=d=>select(pos+d,d);
+    tiles.forEach((tile,k)=>tile.onclick=()=>select(k,Math.sign(k-pos)));
+    $('.prev',stage).onclick=()=>step(-1);
+    $('.next',stage).onclick=()=>step(1);
+    dialog.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();
+        step(e.key==='ArrowLeft'?-1:1);
+        if(e.target.closest('[data-slide]')) tiles[pos].focus({preventScroll:true});
+      }
+    },{signal});
+    // A mobile browser may swallow the first click after a fling. Handle a
+    // stationary finger once and leave drag, pinch, mouse and keyboard native.
+    let tap;
+    dialog.addEventListener('touchstart',e=>{
+      const button=e.target.closest('.photo-arrow,[data-slide],#close');
+      tap=button && e.touches.length===1 ? {button,point:e.touches[0]} : null;
+    },{passive:true,signal});
+    dialog.addEventListener('touchmove',e=>{
+      if(!tap)return;
+      const p=e.touches[0];
+      if(e.touches.length!==1||Math.hypot(p.clientX-tap.point.clientX,p.clientY-tap.point.clientY)>10)tap=null;
+    },{passive:true,signal});
+    dialog.addEventListener('touchcancel',()=>tap=null,{signal});
+    dialog.addEventListener('touchend',e=>{
+      if(!tap)return;
+      const {button,point}=tap;
+      tap=null;
+      const end=e.changedTouches[0];
+      if(!e.cancelable || e.touches.length || point.identifier!==end.identifier ||
+         Math.hypot(end.clientX-point.clientX,end.clientY-point.clientY)>10)return;
+      e.preventDefault();
+      button.click();
+    },{passive:false,signal});
+
+    let start;
+    stage.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+      start={x:e.clientX,y:e.clientY,id:e.pointerId};
+      stage.setPointerCapture(e.pointerId);
+    };
+    stage.onpointercancel=()=>start=null;
+    stage.onpointerup=e=>{
+      if(!start||start.id!==e.pointerId)return;
+      const dx=e.clientX-start.x, dy=e.clientY-start.y;
+      start=null;
+      if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.4)step(dx<0?1:-1);
+    };
+  }
+  function openFromHash(key){
+    const item=data.objects.find(o=>o.id===key && isViewer(o));
+    if(item && !dialog.open)showViewer(item,$('.object.'+item.id+' .front'));
+  }
+
   function showProject(id, trigger) {
     const p = data.projects.find(item => item.id === id);
     if (!p) return;
+    clearViewer();
     stopPreviews();
     let media = window.figure(p.id,lang);
     if (p.video) media = `<video controls playsinline preload="none" poster="${esc(p.media)}" aria-label="${local(p.caption)||local(p.title)}" src="${esc(p.video)}"></video>`;
@@ -195,12 +393,17 @@
     });
     const rect = trigger.getBoundingClientRect();
     dialog.style.setProperty('--from-x', rect.left + rect.width/2 > innerWidth/2 ? '75%' : '25%');
-    dialog.showModal();
+    if(!dialog.open) dialog.showModal();
+    else $('#close').focus({preventScroll:true});
     dialog.scrollTop = 0;
   }
-  dialog.addEventListener('close', () => { $('#case-body').replaceChildren(); });
+  dialog.addEventListener('close', () => {
+    if(dialog.open)return;
+    clearViewer();
+    body.replaceChildren();
+  });
   dialog.addEventListener('click', e => {
-    if (e.target === dialog || e.target.closest('#close')) dialog.close();
+    if (e.target === dialog || e.target.closest('#close, a.viewer-action[href^="#"]')) dialog.close();
   });
 
   function updateCard() {
@@ -266,7 +469,11 @@
     const obj = target.closest('.object');
     const opened = $('.flipped');
     if (opened && obj !== opened && !dialog.contains(target)) closeObject(false);
-    if (target.closest('.front')) flip(obj, true);
+    const opener=target.closest('.viewer-trigger');
+    if (opener) {
+      const item=data.objects.find(o=>obj.classList.contains(o.id));
+      showViewer(item,opener);
+    } else if (target.closest('.front')) flip(obj, true);
     if (target.closest('.unflip') || (target.closest('.reverse') && !target.closest('a,button'))) flip(obj, false);
     if (target.closest('.reverse a')) closeObject(false);
     const project = target.closest('[data-open]');
@@ -356,6 +563,8 @@
   updateNav();
   const jump=document.getElementById(location.hash.slice(1));
   if (jump && jump.matches('main > section')) jump.scrollIntoView({behavior:'instant'});
+  openFromHash(draft?.object || location.hash.slice(1));
+  window.addEventListener('hashchange',()=>openFromHash(location.hash.slice(1)));
   if(draft?.project) {
     const trigger=$$('.project').find(el=>el.dataset.open===draft.project);
     if(trigger) showProject(draft.project,trigger);
