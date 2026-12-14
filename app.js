@@ -182,7 +182,7 @@
   }
 
   // The atlas stays on its own public host. Photos live in this portfolio.
-  const atlasUrl = 'https://kingsley-travels.kingsleyliu518.chatgpt.site/';
+  const atlasUrl = 'https://kings1ey17.github.io/travel/';
   const atlasLink = () => atlasUrl+'?lang='+lang;
   const body = $('#case-body');
   const isViewer = item => item?.gallery?.length || item?.target==='#atlas';

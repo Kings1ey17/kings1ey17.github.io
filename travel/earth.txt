@@ -1,0 +1,4 @@
+earth.webp — Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center), Blue Marble Next Generation, August 2004. MODIS composite with shaded topography and bathymetry. Original 5,400 × 2,700 JPEG converted to 4,096 × 2,048 WebP.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x5400x2700.jpg
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/

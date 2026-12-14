@@ -6,7 +6,7 @@
 
 ## 物件与相册
 
-- [行李箱](https://kings1ey17.github.io/#travel) 打开[漫游志的公开页面](https://kingsley-travels.kingsleyliu518.chatgpt.site/)。访客点击后才加载，原站新增的旅行内容会自动出现在这里。行李箱跟随当前中英文选择，进入后可以独立切换。若载入超过 10 秒，可以在原地重试或点击右上角独立打开。
+- [行李箱](https://kings1ey17.github.io/#travel) 打开[漫游志的公开页面](https://kings1ey17.github.io/travel/)。访客点击后才加载，前台使用同站静态资源，照片由漫游志的同步任务定时更新。行李箱跟随当前中英文选择，进入后可以独立切换。若载入超过 10 秒，可以在原地重试或点击右上角独立打开。
 - [WASD 键帽](https://kings1ey17.github.io/#keys) 和[公路车](https://kings1ey17.github.io/#cycling) 打开照片。点缩略图、左右滑动或按键盘方向键可以换图。按 Esc 返回。
 - 在 [首页物件](https://kings1ey17.github.io/admin/#objects) 选择物件，找到「相册照片」。上传图片、填写中英文说明，用上下箭头排序。移除全部照片后将恢复翻面卡片或设定的旅行站入口。建议上传前去除照片的定位信息并检查画面里的隐私。
 

@@ -1,0 +1,12 @@
+Earth Day Map, Earth Night Map, Earth Clouds, Earth Specular Map and Earth Normal Map by Solar System Scope, based on NASA imagery and elevation data, including NASA Blue Marble.
+https://www.solarsystemscope.com/textures/
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Adapted for this interactive globe by resampling, WebP conversion, and compositing at display time. These maps illustrate Earth and do not reflect live weather.
+
+Sources
+https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg
+https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg
+https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg
+https://www.solarsystemscope.com/textures/download/8k_earth_specular_map.tif
+https://www.solarsystemscope.com/textures/download/2k_earth_normal_map.tif

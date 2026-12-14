@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('request',lambda r:requests.append(r.url))
     load_fixture(page)
-    atlas='https://kingsley-travels.kingsleyliu518.chatgpt.site/?lang=en'
+    atlas='https://kings1ey17.github.io/travel/?lang=en'
     assert not any('/albums/' in url or url.startswith(atlas) for url in requests)
     page.route(atlas,lambda r:r.fulfill(content_type='text/html',body="""<h1>Travel home</h1>
       <script>parent.postMessage('kingsley-atlas:ready','*')</script>"""))

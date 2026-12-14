@@ -35,7 +35,7 @@ with sync_playwright() as pw:
             if thing in ('keys','travel','cycling'):
                 assert find('#case.viewer').is_visible()
                 if thing=='travel':
-                    expected='https://kingsley-travels.kingsleyliu518.chatgpt.site/?lang='+lang
+                    expected='https://kings1ey17.github.io/travel/?lang='+lang
                     assert find('iframe').get_attribute('src')==expected
                     assert find('.viewer-action').get_attribute('href')==expected
                     click('#close')
